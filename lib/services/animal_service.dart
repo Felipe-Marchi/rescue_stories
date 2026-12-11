@@ -35,23 +35,27 @@ class AnimalService {
     }
   }
 
-  // Recupera a lista de animais disponíveis para adoção em tempo real.
+  // Recupera a lista de animais disponíveis para adoção em tempo real e embaralha a ordem para rotatividade.
   Stream<List<AnimalModel>> getAnimals() {
     return _animalsCollection.snapshots().map((snapshot) {
-      return snapshot.docs
+      final list = snapshot.docs
           .map((doc) => AnimalModel.fromMap(doc.id, doc.data() as Map<String, dynamic>))
           .where((animal) => animal.isAvailable)
           .toList();
+      list.shuffle();
+      return list;
     });
   }
 
-  // Recupera a lista de animais já adotados em tempo real para a aba de Histórias de Sucesso.
+  // Recupera a lista de animais já adotados em tempo real e embaralha a exibição para variar as histórias.
   Stream<List<AnimalModel>> getAdoptedAnimals() {
     return _animalsCollection.snapshots().map((snapshot) {
-      return snapshot.docs
+      final list = snapshot.docs
           .map((doc) => AnimalModel.fromMap(doc.id, doc.data() as Map<String, dynamic>))
           .where((animal) => animal.isAdopted)
           .toList();
+      list.shuffle();
+      return list;
     });
   }
 
