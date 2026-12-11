@@ -4,9 +4,10 @@ import '../models/enums/user_role.dart';
 import '../models/user_model.dart';
 import '../services/auth_service.dart';
 import '../utils/formatters.dart';
+import '../utils/share_util.dart';
 import 'custom_network_image.dart';
 
-// Renderiza o cartão de uma publicação individual da linha do tempo/história do animal, com opções de gestão para o autor.
+// Renderiza o cartão de uma publicação individual da linha do tempo/história do animal, com opções de compartilhamento e gestão.
 class PetTimelineCard extends StatelessWidget {
   final PetTimelinePostModel post;
   final String animalName;
@@ -58,7 +59,7 @@ class PetTimelineCard extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.edit, color: Colors.green),
                     title: const Text(
-                      'Editar',
+                      'Editar Publicação',
                       style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16.0),
                     ),
                     onTap: () {
@@ -70,7 +71,7 @@ class PetTimelineCard extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.delete_outline, color: Colors.red),
                     title: const Text(
-                      'Excluir',
+                      'Excluir Publicação',
                       style: TextStyle(color: Colors.red, fontWeight: FontWeight.w600, fontSize: 16.0),
                     ),
                     onTap: () {
@@ -172,6 +173,28 @@ class PetTimelineCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12.0,
                         color: Colors.grey.shade500,
+                      ),
+                    ),
+                    SizedBox(
+                      width: 32,
+                      height: 32,
+                      child: IconButton(
+                        padding: EdgeInsets.zero,
+                        icon: Icon(
+                          Icons.share_outlined,
+                          color: Colors.grey.shade700,
+                          size: 18.0,
+                        ),
+                        tooltip: 'Compartilhar História',
+                        onPressed: () {
+                          final shareText = post.caption.isNotEmpty
+                              ? 'História de $animalName no Histórias de Resgate 🐾\n\n"${post.caption}"'
+                              : 'Conheça a história de $animalName no Histórias de Resgate! 🐾';
+                          shareAnimalImageWithText(
+                            imageUrl: post.imageUrl,
+                            text: shareText,
+                          );
+                        },
                       ),
                     ),
                     if (canManage) ...[

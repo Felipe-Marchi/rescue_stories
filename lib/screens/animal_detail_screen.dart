@@ -21,6 +21,7 @@ import '../widgets/pet_timeline_card.dart';
 import '../widgets/primary_button.dart';
 import '../utils/app_feedback.dart';
 import '../utils/notification_permission.dart';
+import '../utils/share_util.dart';
 import 'login_form_screen.dart';
 import 'profile_form_screen.dart';
 import 'timeline_post_screen.dart';
@@ -466,8 +467,25 @@ class _AnimalDetailScreenState extends State<AnimalDetailScreen> with WidgetsBin
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: const CustomAppBar(
+      appBar: CustomAppBar(
         title: 'Detalhes',
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share, color: Colors.green),
+            tooltip: 'Compartilhar Pet',
+            onPressed: () {
+              final shareText =
+                  'Conheça o pet ${widget.animal.name} no Histórias de Resgate! 🐾\n\n'
+                  '${widget.animal.description}\n\n'
+                  'Acesse o aplicativo para saber como solicitar a adoção!';
+              shareAnimalImageWithText(
+                imageUrl: widget.animal.imageUrl,
+                text: shareText,
+              );
+            },
+          ),
+          const SizedBox(width: 8.0),
+        ],
       ),
       body: SingleChildScrollView(
         child: Column(
